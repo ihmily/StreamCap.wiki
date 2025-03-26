@@ -20,6 +20,8 @@ StreamCap offers multiple versions of installation packages to meet the needs of
 - **StreamCap_xxx_mac_universal_noFF.dmg**  
   - **Excludes FFmpeg**: If your system already has FFmpeg installed and the environment variables are configured, you can choose this version. This version does not include FFmpeg, reducing the size of the installation package.
 
+**Note：** The initial startup may be slow. Please be patient while waiting for the interface to initialize.
+
 ---
 
 ## 🛠️ Advanced Users
