@@ -37,17 +37,20 @@ StreamCap offers multiple versions of installation packages to meet the needs of
 
 **🔧 Troubleshooting**:
 
-If macOS users encounter an error message saying `"StreamCap" is damaged and can't be opened. You should move it to the Trash`, follow these steps to resolve the issue:
+If macOS users encounter an error message saying `"StreamCap" is damaged and can't be opened. You should move it to the Trash`, please follow these steps to resolve the issue:
 
-1. Open the Terminal and enter the following command, then press Enter. You will be prompted to enter your password:
+1. Open the Terminal and enter the following command, then press Enter. You will be prompted to enter your password. After entering the password, press Enter again:
    ```bash
    sudo spctl --master-disable
    ```
-2. Try opening the program again. If it still shows the "damaged" message, enter the following command:
+   After completing the above steps, open **System Settings** > **Privacy & Security** > **Security**, and change the setting to **"Allow apps downloaded from: Anywhere"**. Then, try to open the damaged application again. If a message appears saying **"Apple cannot verify that "StreamCap.app" does not contain malware that may harm your Mac or compromise your privacy."**, go back to **System Settings** > **Privacy & Security** > **Security**. A **"Open Anyway"** button will appear. Click it and continue clicking **"Open Anyway"** to proceed.
+
+2. For macOS versions below 15, if the application still shows the **"damaged"** message, enter the following command in the Terminal and press Enter:
    ```bash
    sudo xattr -rd com.apple.quarantine /Applications/StreamCap.app
    ```
-3. Attempt to open the application again.
+
+3. Try to open the damaged StreamCap application again.
 
 ---
 
