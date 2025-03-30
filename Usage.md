@@ -4,6 +4,10 @@
 
 After starting StreamCap, if the system detects that FFmpeg or Node.js is missing, a component installation prompt will pop up. FFmpeg is an essential component for recording live streams, while Node.js is optional. However, Node.js is required for recording Douyu live streams or using Douyin app-copied live room addresses.
 
+## ⚡ Quick Recording
+
+If you just want to quickly record a live stream without any special requirements, simply click the "+" button labeled **Add New Recording** in the top-right corner. In the pop-up input box, directly paste the URL of the live stream you want to record, and then click the "OK" button.
+
 ## 🎯 Main Interface Features
 
 Once you enter the main recording interface, the buttons in the top-right corner have the following functions:
