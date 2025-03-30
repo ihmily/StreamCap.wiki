@@ -63,9 +63,28 @@ Set the storage location for recorded videos. By default, videos are saved in th
 
 ### Scheduled Monitoring Settings
 
-- **Enable Daily Scheduled Monitoring**: Whether to set a fixed time period for automatic live monitoring, with no detection outside of this period.
-- **Daily Monitoring Start Time**: The time when scheduled monitoring starts, in the format `18:30:00`.
-- **Daily Monitoring Duration**: Set the duration of daily monitoring. The default is **5 hours**. For example, if the start time is `18:30:00`, the monitoring period will be from `18:30:00` to `23:30:00`.
+By default, the recording program operates in **24/7 Monitoring Mode**, continuously checking the stream status around the clock. If the stream has a fixed schedule, you can optimize resource usage by enabling **Scheduled Monitoring**, which reduces unnecessary status checks and minimizes server requests.
+
+#### Key Features
+
+Scheduled Monitoring is ideal for:
+- **Fixed Stream Times**: For example, if a stream typically starts after 19:30:00, set monitoring to begin at 18:30:00 to avoid redundant checks.
+- **Custom Monitoring Windows**: Define specific start times and durations to align with actual streaming patterns.
+
+#### Configuration Options
+1. **Enable Daily Scheduled Monitoring**  
+   Toggle this option to activate monitoring only during specified time windows.
+
+2. **Daily Monitoring Start Time**  
+   Set the exact time to begin monitoring, e.g., `18:30:00`. This allows you to start checks 30 minutes before the expected stream time.
+
+3. **Daily Monitoring Duration (Hours)**  
+   Specify how long monitoring should run, defaulting to **5 hours**. For example, monitoring from `18:30:00` will end at `23:30:00`.
+
+#### Best Practices
+- **Reduce Server Load**: Limit checks to high-probability streaming periods to avoid excessive requests.
+- **Adapt Dynamically**: Adjust start times and durations based on observed streaming patterns for optimal efficiency.
+
 
 ## 🌐 Global Settings
 
