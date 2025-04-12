@@ -40,12 +40,15 @@ StreamCap offers multiple versions of installation packages to meet the needs of
 If macOS users encounter an error message saying `"StreamCap" is damaged and can't be opened. You should move it to the Trash`, please follow these steps to resolve the issue:
 
 1. Open the Terminal and enter the following command, then press Enter. You will be prompted to enter your password. After entering the password, press Enter again:
+
    ```bash
    sudo spctl --master-disable
    ```
+
    After completing the above steps, open **System Settings** > **Privacy & Security** > **Security**, and change the setting to **"Allow apps downloaded from: Anywhere"**. Then, try to open the damaged application again. If a message appears saying **"Apple cannot verify that "StreamCap.app" does not contain malware that may harm your Mac or compromise your privacy."**, go back to **System Settings** > **Privacy & Security** > **Security**. A **"Open Anyway"** button will appear. Click it and continue clicking **"Open Anyway"** to proceed.
 
 2. For macOS versions below 15, if the application still shows the **"damaged"** message, enter the following command in the Terminal and press Enter:
+
    ```bash
    sudo xattr -rd com.apple.quarantine /Applications/StreamCap.app
    ```
@@ -54,28 +57,115 @@ If macOS users encounter an error message saying `"StreamCap" is damaged and can
 
 ---
 
-## 😼 Advanced Users
+## 🐱 Advanced User Guide
 
-If you are an advanced user or need to compile StreamCap from the source code, please follow the steps below:
+If you need to run **StreamCap** from the source code, please follow the steps below:
 
-### 🛠️ Compiling from Source Code
+### 🛠️ Running from Source Code
 
-1. **Clone the Project Repository**:
-   ```bash
-   git clone https://github.com/ihmily/StreamCap.git
-   cd StreamCap
-   ```
-2. **Install Dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. **Run the Program**:
-   ```bash
-   python main.py
-   ```
-4. **Install FFmpeg** (if needed):
-   - If FFmpeg is not installed on your system, please visit the [FFmpeg Official Download Page](https://ffmpeg.org/download.html) to download and install it.
-   - Ensure that the path to the FFmpeg executable is added to your system's environment variables.
+#### 1. Clone the Project Repository
+
+```bash
+git clone https://github.com/ihmily/StreamCap.git
+cd StreamCap
+```
+
+#### 2. Install Dependencies
+
+##### **Core Dependencies (Required)**
+
+```bash
+pip install -i https://pypi.org/simple streamget
+```
+
+- Core dependencies are essential for the project to run, regardless of whether you are running the client or the web version.
+
+##### **Optional Dependencies Based on Your Needs**
+
+- **Install Desktop Dependencies** (for local client operation):
+
+  ```bash
+  pip install -r requirements.txt
+  ```
+
+- **Install Web Dependencies** (for web operation):
+
+  ```bash
+  pip install -r requirements-web.txt
+  ```
+
+**Important Notes**:
+
+- Core dependencies are mandatory, regardless of whether you are running the client or the web version.
+- If you need to run desktop functionality, install desktop dependencies; if you need to run web functionality, install web dependencies. Choose one based on your use case.
+
+#### 3. Run the Program
+
+##### Client Operation (Supported on Windows/macOS Only)
+
+```bash
+python main.py
+```
+
+##### Web Operation
+
+- Default operation on local port 6006:
+
+  ```bash
+  python main.py --web
+  ```
+
+- Custom host and port:
+
+  ```bash
+  python main.py --web --host 0.0.0.0 --port 8000
+  ```
+
+- Using the `.env` file for configuration:
+
+  - Copy the `.env.example` file to `.env`:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+  - Modify the default settings in the `.env` file.
+
+#### 4. Install FFmpeg
+
+- **Automatic FFmpeg Installation**:
+  - The program will automatically prompt you to install FFmpeg when it starts. If the automatic installation is successful, no further action is required.
+- **Manual FFmpeg Installation** (if automatic installation fails):
+  - If automatic installation fails or you prefer to install manually, visit the [FFmpeg Official Download Page](https://ffmpeg.org/download.html) to download and install.
+  - Ensure the FFmpeg executable path is added to the system environment variables.
+
+### 🐋 Container Operation
+
+No Python environment is required on your local machine. Before running the commands, ensure that your machine has [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/install/) installed.
+
+1.**Quick Start**
+
+The simplest method is to use `docker compose`. Navigate to the project root directory and execute the following command (ensure the `.env` file exists):
+
+```bash
+docker compose up
+```
+
+You can use the `-d` option to run in the background. Note that the container uses the `Asia/Shanghai` timezone by default; you can modify this in the `.env` file if needed.
+
+2.**Stopping Container Instances**
+
+```bash
+docker compose stop
+```
+
+3.**Building Images (Optional)**
+
+If you need to run the latest code from the main branch of this repository, you can build a custom image locally:
+
+```bash
+docker build -t streamcap .
+```
 
 ---
 
@@ -90,6 +180,3 @@ If you are an advanced user or need to compile StreamCap from the source code, p
 ## 🤝 Contribution Guide
 
 We welcome anyone to participate in the development and improvement of StreamCap! If you encounter any issues or have suggestions for improvement, please feel free to submit them on [GitHub Issues](https://github.com/ihmily/StreamCap/issues).
-
-
-
