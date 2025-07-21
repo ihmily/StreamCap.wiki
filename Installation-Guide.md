@@ -76,6 +76,9 @@ cd StreamCap
 
 ```bash
 pip install -i https://pypi.org/simple streamget
+
+# Or install the development version (latest code)
+pip install git+https://github.com/ihmily/streamget.git
 ```
 
 - Core dependencies are essential for the project to run, regardless of whether you are running the client or the web version.
